@@ -1,19 +1,8 @@
 ## Library Front Desk Management System (32-bit x86 NASM Assembly)
 
-A low-level, menu-driven CLI application written entirely in **32-bit x86 NASM Assembly** for Linux (`int 0x80` kernel system calls), developed for the **Computer System Low Level Techniques (CT073-3-2-CSLLT)** individual assignment at Asia Pacific University (APU).
+This project is a low-level, menu-driven CLI application written entirely in **32-bit x86 NASM Assembly** for Linux (`int 0x80` kernel system calls).
 
-The system simulates a complete library circulation desk—featuring PIN-protected librarian authentication, real-time stock tracking, borrower loan limits, case-insensitive borrower lookup, bubble sorting by due date, simulated calendar progression, and tiered overdue fine calculation—without relying on `libc` or any external libraries.
-
----
-
-## Table of Contents
-- [Features](#features)
-- [System Rules & Policies](#system-rules--policies)
-- [Architecture & Technical Implementation](#architecture--technical-implementation)
-- [Sample Terminal Output](#sample-terminal-output)
-- [Installation & Build Instructions](#installation--build-instructions)
-- [Reverse Engineering & Security Notes](#reverse-engineering--security-notes)
-- [Repository Structure](#repository-structure)
+The system simulates a complete library circulation desk, featuring PIN-protected librarian authentication, real-time stock tracking, borrower loan limits, case-insensitive borrower lookup, bubble sorting by due date, simulated calendar progression, and tiered overdue fine calculation, without relying on any external libraries.
 
 ---
 
@@ -114,46 +103,6 @@ Choose an option: 3
  3   Nikki                 Introduction to Algorithms        22    On time
 
 Press ENTER to continue
-
-```
-
----
-
-## Installation & Build Instructions
-
-### Prerequisites
-
-* Linux environment (native Linux, WSL2, or Docker)
-* **NASM** (`nasm`)
-* **GNU Binutils** (`ld`) and `make`
-
-On Ubuntu / Debian:
-
-```bash
-sudo apt update && sudo apt install -y nasm binutils make
-
-```
-
-### Building and Running with `Makefile`
-
-```bash
-# Assemble and link into the 32-bit 'library' executable
-make
-
-# Run the system
-./library
-
-# Remove build artifacts (library.o and library)
-make clean
-
-```
-
-### Manual Build Commands
-
-```bash
-nasm -f elf32 library.asm -o library.o
-ld -m elf_i386 library.o -o library
-./library
 
 ```
 
